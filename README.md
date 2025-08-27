@@ -2,12 +2,12 @@
 
 # Bugs Fixed
 
-## Basic
+## 1) Basic
 1. **Dependency Conflicts**  
    **Issue:** The `requirements.txt` file listed many packages with strict version numbers, which caused conflicts during installation.  
    **Fix:** Removed unnecessary version constraints and retained only the main packages. Allowed `pip` to manage compatible versions of dependencies automatically.
 
-## Tools
+## 2) Tools (tools.py)
 1. **Incorrect Import**  
    **Issue:** The code attempted to import `SerperDevTool` using `from crewai_tools.tools.serper_dev_tool import SerperDevTool`, which caused import errors.  
    **Fix:** Updated the import statement to `from crewai_tools import SerperDevTool`, which correctly references the package structure.
@@ -20,7 +20,7 @@
    **Issue:** Tools in CrewAI are required to inherit from `BaseTool`, and implement the `_run` method. Our tools did not follow this structure, leading to inconsistencies and potential runtime issues.  
    **Fix:** Updated all tools to inherit from `BaseTool`, and implemented the `_run` method, ensuring alignment with CrewAI standards and industry best practices.
 
-## Agents
+## 3) Agents (agents.py)
 1. **LLM Initialization**  
    **Issue:** The `llm` object was not properly initialized, and the necessary import was missing, which caused errors when agents tried to use the language model.  
    **Fix:** Added the missing import and correctly initialized the `llm` object using the Gemini Flash model to ensure proper functionality.
@@ -45,7 +45,7 @@
    **Issue:** Tools were incorrectly attached to agents, causing agents to have functionalities they shouldn't have and not have functionalities they need.  
    **Fix:** Reviewed and reassigned tools to ensure each agent has the correct set of tools corresponding to its intended functionality.
 
-## Tasks
+## 4) Tasks (tasks.py)
 1. **Misleading Task Descriptions and Expected Output**  
    **Issue:** The `description` and `expected_output` for tasks were misleading, which caused tasks to execute incorrectly or produce unexpected results.  
    **Fix:** Updated the `description` and `expected_output` fields to be query oriented and clear, ensuring that each task executes as intended.
@@ -54,7 +54,7 @@
    **Issue:** Tasks were assigned to agents that did not have the capability to perform them, resulting in failures or incorrect outputs.  
    **Fix:** Reassigned tasks to the correct agents, ensuring that each task is handled by an agent with the appropriate capabilities.
 
-## Main
+## 5) Main (main.py)
 1. **Incomplete Crew Initialization**  
    **Issue:** The `Crew` object for financial tasks was initialized with only a single agent and task, which prevented other agents and tasks from being included in the workflow.  
    **Fix:** Added the remaining agents and tasks to the `Crew` initialization to ensure that the full workflow executes as intended.
@@ -215,3 +215,16 @@ python -m venv .venv
    - Upload a **PDF file**.  
    - Enter your **query**.
    - Execute the request to see the results.
+
+
+
+
+
+
+
+
+
+
+
+
+
