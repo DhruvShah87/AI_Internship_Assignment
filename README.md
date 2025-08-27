@@ -1,4 +1,4 @@
-# Wingify_AI_Internship_Assignment [Dhruv Shah]
+# AI_Internship_Assignment [Dhruv Shah]
 
 # Bugs Fixed
 
@@ -215,18 +215,3 @@ python -m venv .venv
    - Upload a **PDF file**.  
    - Enter your **query**.
    - Execute the request to see the results.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# AI_Internship_Assignment
